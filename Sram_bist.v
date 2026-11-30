@@ -25,3 +25,4 @@ always@(posedge CLK)
         else
             dout<={width{1'bx}};
 endmodule
+
