@@ -10,10 +10,12 @@ module AHB_SRAM(
     input [31:0] HWDATA,
     input HREADY,
     output HREADYOUT,
-    output HRESP,
-    output [31:0] HRDATA 
+    output [1:0] HRESP,
+    output [31:0] HRDATA,
+    input wait_req 
     );
 
+    wire sram_clk;
     wire [7:0] sram_q0;
     wire [7:0] sram_q1;
     wire [7:0] sram_q2;
@@ -46,7 +48,7 @@ AHB_Slave AHB_Slave_inst(
         .sram_q1(sram_q1),
         .sram_q2(sram_q2),
         .sram_q3(sram_q3),
-        .sram_q4(sram_q4),
+        .sram_q4(sram_q4),                                      
         .sram_q5(sram_q5),
         .sram_q6(sram_q6),
         .sram_q7(sram_q7),
@@ -54,22 +56,24 @@ AHB_Slave AHB_Slave_inst(
         .bank1_csn(bank1_csn),
         .sram_w_en(sram_w_en),
         .sram_addr_out(sram_addr_out),
-        .sram_wdata(sram_wdata)
+        .sram_wdata(sram_wdata),
+        .wait_req(wait_req),
+        .sram_clk(sram_clk)
     );
-Sram_core Ssram_core_inst(
-        .CLK(HCLK),
+Sram_core Sram_core_inst(
+        .CLK(sram_clk),
         .bank0_csn(bank0_csn),
         .bank1_csn(bank1_csn),
         .sram_w_en(sram_w_en),
         .sram_addr_out(sram_addr_out),
         .sram_wdata(sram_wdata),
-        .sram_q0    (sram_q0),
-        .sram_q1    (sram_q1),
-        .sram_q2    (sram_q2),
-        .sram_q3    (sram_q3),
-        .sram_q4    (sram_q4),
-        .sram_q5    (sram_q5),
-        .sram_q6    (sram_q6),
-        .sram_q7    (sram_q7)
+        .sram_q0(sram_q0),
+        .sram_q1(sram_q1),
+        .sram_q2(sram_q2),
+        .sram_q3(sram_q3),
+        .sram_q4(sram_q4),
+        .sram_q5(sram_q5),
+        .sram_q6(sram_q6),
+        .sram_q7(sram_q7)
     );
 endmodule
